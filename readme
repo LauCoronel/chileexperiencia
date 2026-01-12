@@ -1,0 +1,729 @@
+# 📖 README - Chile Experiencias
+
+## 🌟 ¿Qué es esta página web?
+
+**Chile Experiencias** es un sitio web profesional diseñado para promocionar experiencias de turismo cultural en Chile. La página está enfocada en conectar viajeros con vivencias auténticas, hoteles asociados y experiencias culturales únicas.
+
+---
+
+## 🎯 Propósito de la Página
+
+Esta página web sirve para:
+
+1. **Presentar la marca** "Chile Experiencias" de forma profesional y atractiva
+2. **Mostrar experiencias culturales** disponibles (artesanía, gastronomía, trekking, música, etc.)
+3. **Promocionar hoteles asociados** con los que hay convenios especiales
+4. **Exhibir una galería fotográfica** de las experiencias y destinos
+5. **Facilitar el contacto** con potenciales clientes a través de un formulario
+6. **Conectar con redes sociales** (Facebook, Instagram, WhatsApp)
+
+---
+
+## 📐 Estructura de la Página
+
+La página está dividida en **7 secciones principales**:
+
+### 1. 🧭 **Navbar (Menú de Navegación)**
+**¿Qué hace?**
+- Barra fija en la parte superior que siempre está visible
+- Permite navegar entre las diferentes secciones con un solo click
+- Se adapta a dispositivos móviles con menú tipo "hamburguesa"
+- Cambia de apariencia al hacer scroll (efecto de transparencia)
+
+**Funcionalidad:**
+```javascript
+// Detecta el scroll y añade clase 'scrolled' al navbar
+window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+    }
+});
+```
+
+### 2. 🎬 **Hero Section (Sección Principal)**
+**¿Qué hace?**
+- Primera impresión de la página con pantalla completa
+- Diseñada para video de fondo (actualmente usa gradiente)
+- Título grande y llamativo con animaciones
+- Botón que lleva a la sección de experiencias
+- Indicador de scroll animado (ratón que indica bajar)
+
+**Características visuales:**
+- Fondo degradado de colores naturales chilenos
+- Texto con sombras para mejor legibilidad
+- Animaciones de entrada (fade in, slide in)
+- Efecto parallax suave al hacer scroll
+
+### 3. 🎭 **Experiencias Culturales**
+**¿Qué hace?**
+- Muestra 6 tarjetas con diferentes experiencias turísticas
+- Cada tarjeta tiene foto, título, descripción y botón
+- Efectos hover (al pasar el mouse):
+  - Tarjeta sube ligeramente
+  - Imagen hace zoom
+  - Aparece overlay oscuro
+
+**Experiencias incluidas:**
+1. Artesanía Mapuche
+2. Gastronomía Tradicional
+3. Trekking Cultural
+4. Música Folclórica
+5. Ceremonias Ancestrales
+6. Historia Viva
+
+**Funcionalidad del botón:**
+```javascript
+// Al hacer click en "Más Información"
+button.addEventListener('click', function() {
+    const title = card.querySelector('h3').textContent;
+    alert(`Más información sobre: ${title}`);
+    // Aquí puedes agregar tu lógica personalizada
+});
+```
+
+### 4. 🏨 **Hoteles Asociados**
+**¿Qué hace?**
+- Presenta 4 hoteles con convenios especiales
+- Cada hotel tiene:
+  - Espacio para logo circular
+  - Nombre del hotel
+  - Descripción breve
+  - Iconos de servicios (WiFi, restaurante, spa, etc.)
+  - Botón "Ver Más"
+
+**Hoteles incluidos:**
+1. Hotel Aitue
+2. Hotel La Frontera
+3. Hotel Valle Verde
+4. Hotel Araucanía
+
+**Cómo funciona el diseño:**
+- Grid responsive (se adapta al tamaño de pantalla)
+- Efecto hover con línea superior de color
+- Logos en círculos que crecen al pasar el mouse
+- Bordes que cambian de color
+
+### 5. 📸 **Galería de Fotos**
+**¿Qué hace?**
+- Muestra 8 fotografías en un grid responsive
+- Click en cualquier foto abre modal (vista ampliada)
+- Navegación entre fotos con:
+  - Flechas en pantalla
+  - Teclado (← →)
+  - Tecla ESC para cerrar
+
+**Funcionalidad del modal:**
+```javascript
+// Al hacer click en una imagen
+item.addEventListener('click', () => {
+    openModal(index);  // Abre modal con la imagen seleccionada
+});
+
+// Preparar array de imágenes
+galleryImages.push({
+    src: img.src,
+    alt: img.alt
+});
+```
+
+**Características:**
+- Transiciones suaves (fade in, zoom in)
+- Fondo oscuro semi-transparente
+- Botón X para cerrar
+- Imagen centrada y adaptada al tamaño de pantalla
+
+### 6. 📧 **Formulario de Contacto**
+**¿Qué hace?**
+- Permite a visitantes enviar mensajes
+- Validación de campos en tiempo real
+- Mensaje de éxito tras envío
+- Diseño dividido en dos columnas:
+  - Izquierda: Información de contacto
+  - Derecha: Formulario
+
+**Campos del formulario:**
+- Nombre Completo (requerido)
+- Email (requerido, con validación)
+- Teléfono (opcional)
+- Asunto (selector, requerido)
+- Mensaje (requerido)
+
+**Validaciones incluidas:**
+```javascript
+// Validar que campos no estén vacíos
+if (!formData.nombre || !formData.email || !formData.mensaje) {
+    alert('Por favor completa todos los campos requeridos.');
+    return;
+}
+
+// Validar formato de email
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+if (!emailRegex.test(formData.email)) {
+    alert('Por favor ingresa un email válido.');
+    return;
+}
+```
+
+**Información de contacto mostrada:**
+- 📍 Ubicación: Temuco, Región de La Araucanía
+- 📞 Teléfono: +56 9 1234 5678
+- ✉️ Email: info@chileexperiencias.cl
+- 🔗 Botones a redes sociales
+
+### 7. 📄 **Footer (Pie de Página)**
+**¿Qué hace?**
+- Información de la empresa
+- Enlaces rápidos a todas las secciones
+- Datos de contacto repetidos
+- Iconos de redes sociales
+- Copyright
+
+**Dividido en 3 columnas:**
+1. Descripción de Chile Experiencias
+2. Enlaces de navegación rápida
+3. Información de contacto
+
+---
+
+## 💻 ¿Cómo Funciona el Código?
+
+### 📝 **HTML - Estructura**
+
+El HTML define **QUÉ** elementos hay en la página:
+
+```html
+<section class="hero">          <!-- Sección principal -->
+    <h1>Título</h1>             <!-- Encabezado -->
+    <p>Subtítulo</p>            <!-- Párrafo -->
+    <button>Botón</button>      <!-- Botón clickeable -->
+</section>
+```
+
+**Elementos principales usados:**
+- `<nav>` - Barra de navegación
+- `<section>` - Secciones de la página
+- `<div>` - Contenedores para organizar elementos
+- `<img>` - Imágenes
+- `<button>` - Botones interactivos
+- `<form>` - Formulario de contacto
+- `<input>`, `<textarea>`, `<select>` - Campos del formulario
+
+### 🎨 **CSS - Diseño y Estilo**
+
+El CSS define **CÓMO SE VE** la página:
+
+```css
+.hero {
+    height: 100vh;              /* Altura de toda la pantalla */
+    background: linear-gradient(...);  /* Fondo degradado */
+    display: flex;              /* Flexbox para centrar contenido */
+    align-items: center;        /* Centrar verticalmente */
+}
+```
+
+**Técnicas CSS utilizadas:**
+
+#### 1. **Variables CSS (Custom Properties)**
+```css
+:root {
+    --color-primary: #2d5f4d;   /* Define colores una vez */
+    --font-display: 'Playfair Display', serif;
+}
+
+/* Usar en cualquier parte: */
+.titulo {
+    color: var(--color-primary);    /* Usa el color definido */
+}
+```
+
+**Ventaja:** Si cambias el color en `:root`, cambia en toda la página.
+
+#### 2. **Flexbox - Alineación de elementos**
+```css
+.nav-menu {
+    display: flex;              /* Activa Flexbox */
+    gap: 2rem;                  /* Espaciado entre elementos */
+    align-items: center;        /* Centra verticalmente */
+}
+```
+
+#### 3. **Grid - Diseño en cuadrícula**
+```css
+.experiencias-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+}
+```
+**Qué hace:** Crea una cuadrícula que se adapta automáticamente al tamaño de pantalla.
+
+#### 4. **Transiciones y Animaciones**
+```css
+.experiencia-card {
+    transition: transform 0.4s ease;  /* Transición suave */
+}
+
+.experiencia-card:hover {
+    transform: translateY(-10px);     /* Sube 10px al pasar mouse */
+}
+```
+
+#### 5. **Media Queries - Diseño Responsive**
+```css
+@media (max-width: 768px) {
+    /* Estilos que solo se aplican en pantallas pequeñas */
+    .nav-menu {
+        flex-direction: column;   /* Menú vertical en móviles */
+    }
+}
+```
+
+#### 6. **Animaciones con @keyframes**
+```css
+@keyframes fadeInUp {
+    from {
+        opacity: 0;              /* Invisible */
+        transform: translateY(30px);  /* 30px abajo */
+    }
+    to {
+        opacity: 1;              /* Visible */
+        transform: translateY(0);     /* Posición normal */
+    }
+}
+
+/* Aplicar animación: */
+.hero-content {
+    animation: fadeInUp 1s ease;  /* Duración 1 segundo */
+}
+```
+
+### ⚙️ **JavaScript - Funcionalidad e Interactividad**
+
+El JavaScript define **QUÉ HACE** la página cuando interactúas:
+
+#### 1. **Menú Móvil (Hamburguesa)**
+```javascript
+navToggle.addEventListener('click', () => {
+    navToggle.classList.toggle('active');  // Añade/quita clase 'active'
+    navMenu.classList.toggle('active');    // Muestra/oculta menú
+});
+```
+**Qué hace:** Al hacer click en el botón hamburguesa, aparece/desaparece el menú.
+
+#### 2. **Smooth Scroll (Desplazamiento Suave)**
+```javascript
+link.addEventListener('click', (e) => {
+    e.preventDefault();  // Evita comportamiento por defecto
+    const targetSection = document.querySelector(targetId);
+    
+    window.scrollTo({
+        top: targetSection.offsetTop - 80,
+        behavior: 'smooth'  // Desplazamiento suave
+    });
+});
+```
+**Qué hace:** Al hacer click en un enlace del menú, la página se desplaza suavemente a esa sección.
+
+#### 3. **Galería Modal**
+```javascript
+// Preparar imágenes al cargar la página
+galleryItems.forEach((item, index) => {
+    const img = item.querySelector('img');
+    galleryImages.push({ src: img.src, alt: img.alt });
+    
+    // Al hacer click, abrir modal
+    item.addEventListener('click', () => {
+        openModal(index);
+    });
+});
+
+function openModal(index) {
+    currentImageIndex = index;
+    modalImage.src = galleryImages[index].src;  // Cargar imagen
+    galleryModal.classList.add('active');        // Mostrar modal
+    document.body.style.overflow = 'hidden';     // Bloquear scroll
+}
+```
+
+**Navegación entre imágenes:**
+```javascript
+modalNext.addEventListener('click', () => {
+    // Avanzar al siguiente índice (circular)
+    currentImageIndex = (currentImageIndex + 1) % galleryImages.length;
+    modalImage.src = galleryImages[currentImageIndex].src;
+});
+```
+
+#### 4. **Validación de Formulario**
+```javascript
+contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();  // Evitar envío normal del formulario
+    
+    // Obtener valores
+    const formData = {
+        nombre: document.getElementById('nombre').value,
+        email: document.getElementById('email').value,
+        mensaje: document.getElementById('mensaje').value
+    };
+    
+    // Validar campos vacíos
+    if (!formData.nombre || !formData.email || !formData.mensaje) {
+        alert('Por favor completa todos los campos requeridos.');
+        return;
+    }
+    
+    // Validar formato de email
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(formData.email)) {
+        alert('Por favor ingresa un email válido.');
+        return;
+    }
+    
+    // Mostrar mensaje de éxito
+    contactForm.style.display = 'none';
+    formSuccess.classList.add('active');
+    
+    // Resetear formulario después de 5 segundos
+    setTimeout(() => {
+        contactForm.reset();
+        contactForm.style.display = 'flex';
+        formSuccess.classList.remove('active');
+    }, 5000);
+});
+```
+
+#### 5. **Intersection Observer (Animaciones al hacer scroll)**
+```javascript
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {  // Si el elemento es visible
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+        }
+    });
+}, { threshold: 0.1 });  // Activar cuando 10% es visible
+
+// Observar elementos
+document.querySelectorAll('.experiencia-card').forEach(element => {
+    observer.observe(element);
+});
+```
+**Qué hace:** Cuando un elemento entra en pantalla, se anima (aparece desde abajo).
+
+#### 6. **Navegación con Teclado**
+```javascript
+document.addEventListener('keydown', (e) => {
+    if (!galleryModal.classList.contains('active')) return;
+    
+    if (e.key === 'Escape') {
+        closeModal();
+    } else if (e.key === 'ArrowLeft') {
+        modalPrev.click();  // Imagen anterior
+    } else if (e.key === 'ArrowRight') {
+        modalNext.click();  // Imagen siguiente
+    }
+});
+```
+
+---
+
+## 🎨 Sistema de Colores
+
+La página usa una paleta inspirada en la naturaleza chilena:
+
+```css
+--color-primary: #2d5f4d;        /* Verde bosque (principal) */
+--color-primary-light: #4a8d6f;  /* Verde más claro */
+--color-primary-dark: #1a3d2e;   /* Verde oscuro */
+
+--color-secondary: #d4a574;      /* Tierra/Arena */
+--color-secondary-light: #e6c29f;
+
+--color-accent: #c85a3f;         /* Terracota (acentos) */
+--color-accent-light: #e67e5f;
+
+--color-sky: #5b9bd5;            /* Azul cielo */
+```
+
+**¿Dónde se usan?**
+- **Verde primario:** Navbar, botones principales, footer
+- **Tierra/Arena:** Detalles, líneas decorativas
+- **Terracota:** Botones secundarios, hoteles, enlaces hover
+- **Azul cielo:** Detalles de información
+
+---
+
+## 🔤 Tipografía
+
+**2 fuentes de Google Fonts:**
+
+1. **Playfair Display** (Serif)
+   - Uso: Títulos, encabezados
+   - Estilo: Elegante, clásico
+   - `font-family: var(--font-display);`
+
+2. **Lato** (Sans-serif)
+   - Uso: Textos, párrafos, botones
+   - Estilo: Limpio, moderno, legible
+   - `font-family: var(--font-body);`
+
+---
+
+## 📱 Diseño Responsive
+
+La página se adapta a **3 tamaños de pantalla:**
+
+### 🖥️ **Desktop (> 1024px)**
+- Grid de 3 columnas para experiencias
+- Grid de 4 columnas para hoteles
+- Menú horizontal
+- Contacto en 2 columnas
+
+### 📱 **Tablet (768px - 1024px)**
+- Grid de 2 columnas
+- Menú hamburguesa
+- Contacto en 1 columna
+
+### 📱 **Móvil (< 768px)**
+- Grid de 1 columna
+- Menú hamburguesa con overlay
+- Footer en 1 columna
+- Botones más pequeños
+
+**Técnica usada:**
+```css
+@media (max-width: 768px) {
+    .experiencias-grid {
+        grid-template-columns: 1fr;  /* Una sola columna */
+    }
+}
+```
+
+---
+
+## ⚡ Optimizaciones de Rendimiento
+
+### 1. **Lazy Loading para Animaciones**
+Solo se animan elementos cuando son visibles en pantalla.
+
+### 2. **CSS Variables**
+Los colores se definen una vez y se reusan, reduciendo el tamaño del código.
+
+### 3. **Transiciones CSS en lugar de JavaScript**
+Las animaciones usan CSS (más rápido) en lugar de JavaScript.
+
+### 4. **Event Delegation**
+Un solo listener para múltiples elementos similares.
+
+### 5. **Debouncing en Scroll**
+Limita cuántas veces se ejecuta el código al hacer scroll.
+
+---
+
+## 🛠️ Cómo Personalizar
+
+### 🎨 **Cambiar Colores**
+
+Busca esta sección al inicio del `<style>`:
+```css
+:root {
+    --color-primary: #2d5f4d;    /* Cambia este valor */
+    --color-accent: #c85a3f;      /* Y este */
+}
+```
+
+Usa un generador de paletas: [Coolors.co](https://coolors.co)
+
+### 📝 **Cambiar Textos**
+
+Busca el contenido en el HTML:
+```html
+<h1 class="hero-title">
+    <span class="title-line">Descubre</span>
+    <span class="title-line">Chile Auténtico</span>
+</h1>
+```
+
+### 🖼️ **Cambiar Imágenes**
+
+Reemplaza las URLs de Unsplash:
+```html
+<img src="https://images.unsplash.com/photo-..." alt="...">
+<!-- Por tus propias imágenes: -->
+<img src="mis-imagenes/foto1.jpg" alt="Descripción">
+```
+
+### 🏨 **Agregar Más Hoteles**
+
+Copia todo el bloque de un hotel:
+```html
+<div class="hotel-card">
+    <div class="hotel-logo-container">
+        <img src="hotel-nuevo-logo.png" alt="Hotel Nuevo">
+    </div>
+    <h3 class="hotel-name">Hotel Nuevo</h3>
+    <p class="hotel-description">Descripción del hotel</p>
+    <div class="hotel-features">
+        <span><i class="fas fa-wifi"></i> WiFi</span>
+    </div>
+    <button class="btn-hotel">Ver Más</button>
+</div>
+```
+
+### 📞 **Actualizar Información de Contacto**
+
+Busca y reemplaza:
+```html
+<p>+56 9 1234 5678</p>  <!-- Tu número -->
+<p>info@chileexperiencias.cl</p>  <!-- Tu email -->
+```
+
+Para WhatsApp:
+```html
+<a href="https://wa.me/56912345678" ...>
+<!-- Formato: 56 (código país) + 9 (móvil) + número -->
+```
+
+---
+
+## 🔍 Glosario de Términos
+
+### **HTML**
+- **`<tag>`**: Etiqueta que define un elemento
+- **Atributo**: Información adicional (`class="nombre"`)
+- **Elemento**: Todo desde `<tag>` hasta `</tag>`
+
+### **CSS**
+- **Selector**: `.clase` o `#id` para aplicar estilos
+- **Propiedad**: Característica a modificar (`color`, `font-size`)
+- **Valor**: Lo que asignas a la propiedad (`red`, `16px`)
+
+### **JavaScript**
+- **Variable**: Contenedor para guardar datos (`let x = 5`)
+- **Función**: Bloque de código reutilizable
+- **Event Listener**: Código que se ejecuta al hacer algo (click, scroll)
+- **DOM**: Document Object Model (estructura de la página)
+
+### **Términos de Diseño**
+- **Responsive**: Se adapta a diferentes tamaños de pantalla
+- **Grid**: Sistema de cuadrícula para organizar elementos
+- **Flexbox**: Sistema para alinear elementos en fila o columna
+- **Hover**: Efecto al pasar el mouse sobre un elemento
+- **Transition**: Cambio suave entre estados
+- **Animation**: Movimiento o cambio con `@keyframes`
+
+---
+
+## 🚀 Próximos Pasos Sugeridos
+
+### 1. **Agregar Backend Real**
+Actualmente el formulario solo muestra un mensaje. Para enviar emails reales:
+- **EmailJS** (gratis, fácil): [emailjs.com](https://www.emailjs.com)
+- **Formspree** (gratis): [formspree.io](https://formspree.io)
+- **Tu propio servidor** con PHP, Node.js, etc.
+
+### 2. **Agregar Video Real**
+Reemplaza el gradiente por un video:
+```html
+<video autoplay muted loop playsinline class="hero-video">
+    <source src="tu-video.mp4" type="video/mp4">
+</video>
+```
+
+### 3. **Base de Datos para Hoteles/Experiencias**
+Crear un archivo JSON o conectar a una base de datos para cargar contenido dinámicamente.
+
+### 4. **Analytics**
+Agregar Google Analytics para ver cuántas personas visitan tu sitio.
+
+### 5. **SEO Optimization**
+- Agregar meta tags
+- Optimizar imágenes
+- Crear sitemap.xml
+
+---
+
+## 📚 Recursos para Aprender Más
+
+### **HTML & CSS**
+- [W3Schools](https://www.w3schools.com)
+- [MDN Web Docs](https://developer.mozilla.org)
+- [CSS Tricks](https://css-tricks.com)
+
+### **JavaScript**
+- [JavaScript.info](https://javascript.info)
+- [Eloquent JavaScript](https://eloquentjavascript.net) (gratis)
+
+### **Diseño Web**
+- [Dribbble](https://dribbble.com) - Inspiración
+- [Awwwards](https://www.awwwards.com) - Mejores sitios web
+- [Coolors](https://coolors.co) - Generador de paletas
+
+### **Herramientas**
+- [TinyPNG](https://tinypng.com) - Comprimir imágenes
+- [Google Fonts](https://fonts.google.com) - Fuentes gratis
+- [Font Awesome](https://fontawesome.com) - Iconos gratis
+
+---
+
+## ❓ Preguntas Frecuentes
+
+### **¿Por qué el CSS está dentro del HTML?**
+Para evitar problemas de rutas. Es más fácil para empezar. Cuando domines, puedes separarlo en archivos externos.
+
+### **¿Puedo usar esto para un sitio real?**
+¡Sí! Solo necesitas:
+1. Reemplazar imágenes placeholder
+2. Actualizar textos e información
+3. Configurar envío de formulario
+4. Publicar en un hosting
+
+### **¿Cómo publico mi sitio?**
+Opciones gratuitas:
+- **GitHub Pages**
+- **Netlify**
+- **Vercel**
+
+### **¿Necesito saber programación para personalizarlo?**
+No necesitas ser experto. Los cambios básicos (textos, colores, imágenes) son simples. El README te guía paso a paso.
+
+### **¿Funciona en todos los navegadores?**
+Sí, funciona en:
+- Chrome
+- Firefox
+- Safari
+- Edge
+- Navegadores móviles
+
+---
+
+## 📧 Soporte
+
+Si tienes dudas:
+1. Lee este README completo
+2. Busca en Google tu error específico
+3. Revisa la consola del navegador (F12)
+4. Consulta en [Stack Overflow](https://stackoverflow.com)
+
+---
+
+## ✅ Checklist de Funcionalidades
+
+- [x] Navbar responsive con menú móvil
+- [x] Sección hero con fondo degradado
+- [x] 6 tarjetas de experiencias culturales
+- [x] 4 tarjetas de hoteles asociados
+- [x] Galería de 8 fotos con modal
+- [x] Navegación de galería (flechas y teclado)
+- [x] Formulario de contacto con validación
+- [x] Botones a redes sociales
+- [x] Botón flotante de WhatsApp
+- [x] Footer con información completa
+- [x] Animaciones al hacer scroll
+- [x] Smooth scroll entre secciones
+- [x] 100% responsive
+- [x] Optimizado para SEO básico
+
+---
+
+##  ¡Listo!
